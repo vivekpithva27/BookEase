@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* -------------------------------------------------------------------------- */
+/* BookEase Design System Tokens                                              */
+/* Centralized semantic variables for Light (default) and Dark themes.        */
+/* -------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+
+  /* Brand */
+  --be-primary: #4f46e5;
+  --be-primary-hover: #4338ca;
+  --be-primary-soft: #eef2ff;
+  --be-primary-foreground: #ffffff;
+
+  --be-secondary: #7c3aed;
+  --be-secondary-hover: #6d28d9;
+  --be-secondary-soft: #f5f3ff;
+  --be-secondary-foreground: #ffffff;
+
+  /* Surfaces */
+  --be-background: #f8fafc;
+  --be-surface: #ffffff;
+  --be-surface-subtle: #f1f5f9;
+  --be-surface-elevated: #ffffff;
+
+  /* Typography */
+  --be-foreground: #0f172a;
+  --be-text-secondary: #64748b;
+  --be-text-muted: #94a3b8;
+
+  /* Borders */
+  --be-border: #e2e8f0;
+  --be-border-strong: #cbd5e1;
+
+  /* Semantic Status */
+  --be-success: #16a34a;
+  --be-success-soft: #f0fdf4;
+  --be-success-border: #bbf7d0;
+  --be-success-text: #15803d;
+
+  --be-warning: #f59e0b;
+  --be-warning-soft: #fffbeb;
+  --be-warning-border: #fde68a;
+  --be-warning-text: #b45309;
+
+  --be-danger: #dc2626;
+  --be-danger-hover: #b91c1c;
+  --be-danger-soft: #fef2f2;
+  --be-danger-border: #fecaca;
+  --be-danger-text: #b91c1c;
+
+  /* Shadows */
+  --be-shadow-xs: 0 1px 2px 0 rgb(15 23 42 / 0.04);
+  --be-shadow-sm: 0 1px 3px 0 rgb(15 23 42 / 0.06), 0 1px 2px -1px rgb(15 23 42 / 0.04);
+  --be-shadow-md: 0 4px 12px -2px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.04);
+  --be-shadow-lg: 0 12px 28px -6px rgb(15 23 42 / 0.14), 0 4px 8px -4px rgb(15 23 42 / 0.06);
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Brand */
+  --be-primary: #6366f1;
+  --be-primary-hover: #4f46e5;
+  --be-primary-soft: rgb(99 102 241 / 0.16);
+  --be-primary-foreground: #ffffff;
+
+  --be-secondary: #8b5cf6;
+  --be-secondary-hover: #7c3aed;
+  --be-secondary-soft: rgb(139 92 246 / 0.16);
+  --be-secondary-foreground: #ffffff;
+
+  /* Surfaces */
+  --be-background: #0b1120;
+  --be-surface: #111827;
+  --be-surface-subtle: #1e293b;
+  --be-surface-elevated: #172033;
+
+  /* Typography */
+  --be-foreground: #f8fafc;
+  --be-text-secondary: #94a3b8;
+  --be-text-muted: #64748b;
+
+  /* Borders */
+  --be-border: #1e293b;
+  --be-border-strong: #334155;
+
+  /* Semantic Status */
+  --be-success: #22c55e;
+  --be-success-soft: rgb(34 197 94 / 0.14);
+  --be-success-border: rgb(34 197 94 / 0.3);
+  --be-success-text: #4ade80;
+
+  --be-warning: #f59e0b;
+  --be-warning-soft: rgb(245 158 11 / 0.14);
+  --be-warning-border: rgb(245 158 11 / 0.3);
+  --be-warning-text: #fbbf24;
+
+  --be-danger: #ef4444;
+  --be-danger-hover: #dc2626;
+  --be-danger-soft: rgb(239 68 68 / 0.14);
+  --be-danger-border: rgb(239 68 68 / 0.3);
+  --be-danger-text: #f87171;
+
+  /* Shadows */
+  --be-shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.25);
+  --be-shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.35), 0 1px 2px -1px rgb(0 0 0 / 0.25);
+  --be-shadow-md: 0 6px 16px -4px rgb(0 0 0 / 0.45), 0 2px 6px -2px rgb(0 0 0 / 0.3);
+  --be-shadow-lg: 0 16px 36px -8px rgb(0 0 0 / 0.6), 0 4px 10px -4px rgb(0 0 0 / 0.4);
+}
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Brand Colors */
+  --color-primary: var(--be-primary);
+  --color-primary-hover: var(--be-primary-hover);
+  --color-primary-soft: var(--be-primary-soft);
+  --color-primary-foreground: var(--be-primary-foreground);
+
+  --color-secondary: var(--be-secondary);
+  --color-secondary-hover: var(--be-secondary-hover);
+  --color-secondary-soft: var(--be-secondary-soft);
+  --color-secondary-foreground: var(--be-secondary-foreground);
+
+  /* Neutral Surfaces & Text */
+  --color-background: var(--be-background);
+  --color-surface: var(--be-surface);
+  --color-surface-subtle: var(--be-surface-subtle);
+  --color-surface-elevated: var(--be-surface-elevated);
+
+  --color-foreground: var(--be-foreground);
+  --color-text-secondary: var(--be-text-secondary);
+  --color-text-muted: var(--be-text-muted);
+
+  --color-border: var(--be-border);
+  --color-border-strong: var(--be-border-strong);
+
+  /* Status Colors */
+  --color-success: var(--be-success);
+  --color-success-soft: var(--be-success-soft);
+  --color-success-border: var(--be-success-border);
+  --color-success-text: var(--be-success-text);
+
+  --color-warning: var(--be-warning);
+  --color-warning-soft: var(--be-warning-soft);
+  --color-warning-border: var(--be-warning-border);
+  --color-warning-text: var(--be-warning-text);
+
+  --color-danger: var(--be-danger);
+  --color-danger-hover: var(--be-danger-hover);
+  --color-danger-soft: var(--be-danger-soft);
+  --color-danger-border: var(--be-danger-border);
+  --color-danger-text: var(--be-danger-text);
+
+  /* Elevation Shadows */
+  --shadow-xs: var(--be-shadow-xs);
+  --shadow-sm: var(--be-shadow-sm);
+  --shadow-md: var(--be-shadow-md);
+  --shadow-lg: var(--be-shadow-lg);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--be-background);
+    color: var(--be-foreground);
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--be-background);
+    color: var(--be-foreground);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.02em;
+  }
+
+  /* Consistent accessible focus indicator */
+  :focus-visible {
+    outline: 2px solid var(--be-primary);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes toast-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-toast-enter {
+  animation: toast-enter 180ms ease-out forwards;
+}
+
+@keyframes modal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-enter {
+  animation: modal-enter 160ms ease-out forwards;
+}
